@@ -16,12 +16,15 @@ const ProtectedPage = () => {
   const { session } = useSession();
   return (
     <main className="center-page">
-      <Link className="back-link" to="/">
+      <Link className="back-link" to="/" prefetch="intent">
         <ArrowLeftIcon /> Home
       </Link>
       <section className="panel">
-        <h1 className="panel-title">This is a Protected Page</h1>
-        <p>Current User : {session?.user.email || "None"}</p>
+        <h1 className="panel-title">This Is a Protected Page</h1>
+        <p>
+          Current user:{" "}
+          <span translate="no">{session?.user.email || "None"}</span>
+        </p>
       </section>
     </main>
   );
