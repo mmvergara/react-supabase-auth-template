@@ -20,7 +20,7 @@ Email sign-up and sign-in, a global `useSession` hook and route guards, built on
 ![Supabase Auth](https://img.shields.io/badge/Supabase-Auth-3ECF8E?logo=supabase&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Node.js 22.22+](https://img.shields.io/badge/Node.js-22.22%2B-5FA04E?logo=nodedotjs&logoColor=white)
+![Node.js 26+](https://img.shields.io/badge/Node.js-26%2B-5FA04E?logo=nodedotjs&logoColor=white)
 
 <a href="https://react-supabase-auth-template.vercel.app/"><img src=".github/social-preview.png" width="840" alt="React Supabase Auth Template: email sign-in, protected routes and a useSession hook for React Router v8" /></a>
 
@@ -32,7 +32,7 @@ Email sign-up and sign-in, a global `useSession` hook and route guards, built on
 
 ## Start a new project
 
-You need **Node.js 22.22+** and a free [Supabase](https://supabase.com) project.
+You need **Node.js 26+** and a free [Supabase](https://supabase.com) project.
 
 **1. Get the code.** Pick one:
 

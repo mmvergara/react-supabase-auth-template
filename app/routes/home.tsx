@@ -32,7 +32,7 @@ export const meta: Route.MetaFunction = () => [
           url: `${SITE_URL}/`,
           codeRepository: REPO_URL,
           programmingLanguage: ["TypeScript", "React"],
-          runtimePlatform: "Node.js 22.22+",
+          runtimePlatform: "Node.js 26+",
           license: "https://opensource.org/licenses/MIT",
           image: OG_IMAGE.url,
           keywords: [
@@ -110,7 +110,7 @@ const FAQ = [
   },
   {
     q: "What do I need to get started?",
-    a: "Node.js 22.22 or newer and a Supabase project. Copy your project URL and anon key from the Supabase dashboard into a .env file, run npm install and npm run dev, and the sign-up and sign-in pages work against your own project.",
+    a: "Node.js 26 or newer and a Supabase project. Copy your project URL and anon key from the Supabase dashboard into a .env file, run npm install and npm run dev, and the sign-up and sign-in pages work against your own project.",
   },
 ];
 
@@ -272,7 +272,7 @@ const HomePage = () => {
           </div>
           <div className="doc-body">
             <p>
-              You need Node.js 22.22 or newer and a free Supabase project. Find
+              You need Node.js 26 or newer and a free Supabase project. Find
               your project URL and anon key in the Supabase dashboard under
               Project Settings → API.
             </p>
