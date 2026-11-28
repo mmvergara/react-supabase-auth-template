@@ -65,7 +65,7 @@ const FEATURES = [
     title: "Email Sign-Up and Sign-In",
     body: (
       <>
-        Working forms that call <code translate="no">supabase.auth.signUp</code> and 
+        Working forms that call <code translate="no">supabase.auth.signUp</code> and{" "}
         <code translate="no">signInWithPassword</code>, with loading status and error messages.
         Sign-out is one call to <code translate="no">supabase.auth.signOut</code>.
       </>

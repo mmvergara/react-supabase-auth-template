@@ -36,17 +36,25 @@ const SignInPage = () => {
     const form = new FormData(e.currentTarget);
     setError("");
     setIsPending(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: String(form.get("email")),
-      password: String(form.get("password")),
-    });
-    setIsPending(false);
-    if (error) {
-      setError(
-        `${error.message.replace(/\.?$/, ".")} Check your email and password, then try again.`
-      );
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: String(form.get("email")),
+        password: String(form.get("password")),
+      });
+      if (error) {
+        setError(
+          `${error.message.replace(/\.?$/, ".")} Check your email and password, then try again.`
+        );
+      }
+    } catch {
+      setError("Couldn’t reach the sign-in service. Check your connection, then try again.");
+    } finally {
+      setIsPending(false);
     }
   };
+
+  // A stale error no longer applies once the user edits their credentials.
+  const clearError = () => setError("");
 
   return (
     <main className="center-page">
@@ -61,6 +69,7 @@ const SignInPage = () => {
           <input
             id="sign-in-email"
             name="email"
+            onChange={clearError}
             type="email"
             autoComplete="email"
             spellCheck={false}
@@ -73,6 +82,7 @@ const SignInPage = () => {
           <input
             id="sign-in-password"
             name="password"
+            onChange={clearError}
             type="password"
             autoComplete="current-password"
             required

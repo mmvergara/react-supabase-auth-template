@@ -38,25 +38,39 @@ const SignUpPage = () => {
     const form = new FormData(e.currentTarget);
     setResult(null);
     setIsPending(true);
-    const { data, error } = await supabase.auth.signUp({
-      email: String(form.get("email")),
-      password: String(form.get("password")),
-    });
-    setIsPending(false);
-    if (error) {
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: String(form.get("email")),
+        password: String(form.get("password")),
+      });
+      if (error) {
+        setResult({
+          kind: "error",
+          text: `${error.message.replace(/\.?$/, ".")} Check your email and password, then try again.`,
+        });
+      } else if (!data.session) {
+        // Projects with email confirmation on return no session until the
+        // user clicks the link Supabase emails them.
+        setResult({
+          kind: "info",
+          text: "Check your inbox and open the confirmation link, then sign in.",
+        });
+      }
+    } catch {
+      // No automatic retry: the account may have been created before the
+      // request failed.
       setResult({
         kind: "error",
-        text: `${error.message.replace(/\.?$/, ".")} Check your email and password, then try again.`,
+        text: "Couldn’t reach the sign-up service. Check your connection, then try again.",
       });
-    } else if (!data.session) {
-      // Projects with email confirmation on return no session until the
-      // user clicks the link Supabase emails them.
-      setResult({
-        kind: "info",
-        text: "Check your inbox and open the confirmation link, then sign in.",
-      });
+    } finally {
+      setIsPending(false);
     }
   };
+
+  // Editing clears a stale error but keeps the email-confirmation notice.
+  const clearError = () =>
+    setResult((prev) => (prev?.kind === "error" ? null : prev));
 
   return (
     <main className="center-page">
@@ -74,6 +88,7 @@ const SignUpPage = () => {
           <input
             id="sign-up-email"
             name="email"
+            onChange={clearError}
             type="email"
             autoComplete="email"
             spellCheck={false}
@@ -86,6 +101,7 @@ const SignUpPage = () => {
           <input
             id="sign-up-password"
             name="password"
+            onChange={clearError}
             type="password"
             autoComplete="new-password"
             required
