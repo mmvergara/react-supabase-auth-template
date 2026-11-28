@@ -38,6 +38,7 @@
   box-sizing: border-box;
 }
 html {
+  -webkit-tap-highlight-color: rgba(62, 207, 142, 0.1);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + var(--space-5));
   scrollbar-color: var(--border) var(--bg);
@@ -59,6 +60,18 @@ h2,
 h3 {
   text-wrap: balance;
 }
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+a,
+button,
+input,
+label {
+  /* Removes the double-tap-to-zoom delay on touch screens */
+  touch-action: manipulation;
+}
 a {
   color: var(--green);
   text-decoration: none;
@@ -77,6 +90,22 @@ code {
 :focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
+}
+/* Visible only when focused from the keyboard */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--green-strong);
+  color: var(--text);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
 }
 .sr-only {
   position: absolute;
@@ -205,7 +234,6 @@ input {
   min-height: 48px;
   padding: 0 var(--space-4);
   border-radius: var(--radius);
-  outline: none;
   background-color: #3a3a3a;
   border: 1px solid #4a4a4a;
   color: white;
@@ -236,10 +264,28 @@ input:focus-visible {
   color: #8f8f8f;
   margin-top: calc(-1 * var(--space-2));
 }
-.form-status {
-  text-align: center;
+/* Live region stays in the DOM so screen readers announce new messages;
+   while empty it takes no space in the form's gap layout. */
+.form-status:empty {
+  display: contents;
+}
+.form-error,
+.form-info {
   font-size: 0.9rem;
-  color: var(--muted);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+.form-error {
+  color: var(--text);
+  border-color: #4a4a4a;
+}
+.form-info {
+  color: var(--text);
+  border-color: var(--green-strong);
+  background: rgba(62, 207, 142, 0.1);
 }
 
 /* ---------- Site header ---------- */
@@ -343,6 +389,7 @@ main.home {
 
 .demo-panel {
   gap: var(--space-5);
+  container-type: inline-size;
 }
 .demo-head {
   display: flex;
@@ -380,6 +427,17 @@ main.home {
   flex-direction: column;
   gap: var(--space-3);
 }
+/* When the hero stacks and the panel runs wide, the actions share a row
+   instead of stretching into full-width bars. */
+@container (min-width: 34rem) {
+  .demo-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .demo-actions .btn {
+    flex: 1 1 auto;
+  }
+}
 .demo-note {
   font-size: 0.85rem;
   padding-top: var(--space-4);
@@ -387,12 +445,22 @@ main.home {
 }
 
 /* Docs: a sticky heading rail beside the content column */
+/* Sections are grouped by purpose (overview, guide, help): related sections
+   sit closer together, and a rule plus wider spacing separates the groups. */
+.doc-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8) 0 var(--space-9);
+  border-top: 1px solid var(--border);
+}
+.doc-group:last-child {
+  padding-bottom: var(--space-8);
+}
 .doc-section {
   display: grid;
-  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
-  gap: var(--space-4) var(--space-8);
-  padding: var(--space-8) 0;
-  border-top: 1px solid var(--border);
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: var(--space-4) var(--space-7);
 }
 .doc-head {
   align-self: start;
@@ -568,9 +636,15 @@ pre code {
     gap: var(--space-7);
     padding: var(--space-8) 0 var(--space-7);
   }
+  .doc-group {
+    gap: var(--space-7);
+    padding: var(--space-7) 0 var(--space-8);
+  }
+  .doc-group:last-child {
+    padding-bottom: var(--space-7);
+  }
   .doc-section {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--space-7) 0;
   }
   .doc-head {
     position: static;

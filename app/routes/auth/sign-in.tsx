@@ -24,33 +24,33 @@ const SignInPage = () => {
   // just like the routes/auth-protected-layout.tsx? up to you.
   // ==============================
   const { session } = useSession();
-  const [status, setStatus] = useState("");
-  const [formValues, setFormValues] = useState({
-    email: "",
-    password: "",
-  });
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState("");
 
-  if (session) return <Navigate to="/" />;
+  if (session) return <Navigate to="/" replace />;
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormValues({ ...formValues, [e.target.name]: e.target.value });
-  };
-
+  // Inputs are uncontrolled: values are read once on submit, so typing
+  // does not re-render the form.
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("Logging in...");
+    const form = new FormData(e.currentTarget);
+    setError("");
+    setIsPending(true);
     const { error } = await supabase.auth.signInWithPassword({
-      email: formValues.email,
-      password: formValues.password,
+      email: String(form.get("email")),
+      password: String(form.get("password")),
     });
+    setIsPending(false);
     if (error) {
-      alert(error.message);
+      setError(
+        `${error.message.replace(/\.?$/, ".")} Check your email and password, then try again.`
+      );
     }
-    setStatus("");
   };
+
   return (
     <main className="center-page">
-      <Link className="back-link" to="/">
+      <Link className="back-link" to="/" prefetch="intent">
         <ArrowLeftIcon /> Home
       </Link>
       <form className="panel auth-card" onSubmit={handleSubmit}>
@@ -61,11 +61,11 @@ const SignInPage = () => {
           <input
             id="sign-in-email"
             name="email"
-            onChange={handleInputChange}
             type="email"
             autoComplete="email"
+            spellCheck={false}
             required
-            placeholder="Email"
+            placeholder="you@example.com…"
           />
         </div>
         <div className="field">
@@ -73,18 +73,21 @@ const SignInPage = () => {
           <input
             id="sign-in-password"
             name="password"
-            onChange={handleInputChange}
             type="password"
             autoComplete="current-password"
             required
-            placeholder="Password"
+            placeholder="Your password…"
           />
         </div>
-        <button className="btn" type="submit">Login</button>
-        <Link className="auth-link" to="/auth/sign-up">
-          Don't have an account? Sign Up
+        <div className="form-status" aria-live="polite">
+          {error ? <p className="form-error">{error}</p> : null}
+        </div>
+        <button className="btn" type="submit" disabled={isPending}>
+          {isPending ? "Signing In…" : "Sign In"}
+        </button>
+        <Link className="auth-link" to="/auth/sign-up" prefetch="intent">
+          Don’t have an account? Sign Up
         </Link>
-        {status && <p className="form-status" aria-live="polite">{status}</p>}
       </form>
     </main>
   );

@@ -16,6 +16,8 @@ export const meta: Route.MetaFunction = () =>
     noindex: true,
   });
 
+type Result = { kind: "error" | "info"; text: string } | null;
+
 const SignUpPage = () => {
   // ==============================
   // If user is already logged in, redirect to home
@@ -24,52 +26,59 @@ const SignUpPage = () => {
   // just like the routes/auth-protected-layout.tsx? up to you.
   // ==============================
   const { session } = useSession();
-  const [status, setStatus] = useState("");
-  const [formValues, setFormValues] = useState({
-    email: "",
-    password: "",
-  });
+  const [isPending, setIsPending] = useState(false);
+  const [result, setResult] = useState<Result>(null);
 
-  if (session) return <Navigate to="/" />;
+  if (session) return <Navigate to="/" replace />;
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormValues({ ...formValues, [e.target.name]: e.target.value });
-  };
-
+  // Inputs are uncontrolled: values are read once on submit, so typing
+  // does not re-render the form.
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("Creating account...");
-    const { error } = await supabase.auth.signUp({
-      email: formValues.email,
-      password: formValues.password,
+    const form = new FormData(e.currentTarget);
+    setResult(null);
+    setIsPending(true);
+    const { data, error } = await supabase.auth.signUp({
+      email: String(form.get("email")),
+      password: String(form.get("password")),
     });
+    setIsPending(false);
     if (error) {
-      alert(error.message);
+      setResult({
+        kind: "error",
+        text: `${error.message.replace(/\.?$/, ".")} Check your email and password, then try again.`,
+      });
+    } else if (!data.session) {
+      // Projects with email confirmation on return no session until the
+      // user clicks the link Supabase emails them.
+      setResult({
+        kind: "info",
+        text: "Check your inbox and open the confirmation link, then sign in.",
+      });
     }
-    setStatus("");
   };
 
   return (
     <main className="center-page">
-      <Link className="back-link" to="/">
+      <Link className="back-link" to="/" prefetch="intent">
         <ArrowLeftIcon /> Home
       </Link>
       <form className="panel auth-card" onSubmit={handleSubmit}>
         <Logo size={40} />
         <h1 className="panel-title">Sign Up</h1>
         <p className="form-note">
-          Demo app, please don't use your real email or password
+          Demo app, please don’t use your real email or password
         </p>
         <div className="field">
           <label htmlFor="sign-up-email">Email</label>
           <input
             id="sign-up-email"
             name="email"
-            onChange={handleInputChange}
             type="email"
             autoComplete="email"
+            spellCheck={false}
             required
-            placeholder="Email"
+            placeholder="you@example.com…"
           />
         </div>
         <div className="field">
@@ -77,18 +86,25 @@ const SignUpPage = () => {
           <input
             id="sign-up-password"
             name="password"
-            onChange={handleInputChange}
             type="password"
             autoComplete="new-password"
             required
-            placeholder="Password"
+            placeholder="Choose a password…"
           />
         </div>
-        <button className="btn" type="submit">Create Account</button>
-        <Link className="auth-link" to="/auth/sign-in">
+        <div className="form-status" aria-live="polite">
+          {result ? (
+            <p className={result.kind === "error" ? "form-error" : "form-info"}>
+              {result.text}
+            </p>
+          ) : null}
+        </div>
+        <button className="btn" type="submit" disabled={isPending}>
+          {isPending ? "Creating Account…" : "Create Account"}
+        </button>
+        <Link className="auth-link" to="/auth/sign-in" prefetch="intent">
           Already have an account? Sign In
         </Link>
-        {status && <p className="form-status" aria-live="polite">{status}</p>}
       </form>
     </main>
   );

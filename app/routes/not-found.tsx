@@ -11,7 +11,7 @@ const NotFoundPage: React.FC = () => {
     <main className="center-page">
       <section className="panel">
         <h1 className="panel-title">404 Page Not Found</h1>
-        <Link className="btn" to="/">Go back to Home</Link>
+        <Link className="btn" to="/">Go Back to Home</Link>
       </section>
     </main>
   );

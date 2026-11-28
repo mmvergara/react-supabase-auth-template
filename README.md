@@ -24,6 +24,8 @@ Email sign-up and sign-in, a global `useSession` hook and route guards, built on
 
 <a href="https://react-supabase-auth-template.vercel.app/"><img src=".github/social-preview.png" width="840" alt="React Supabase Auth Template: email sign-in, protected routes and a useSession hook for React Router v8" /></a>
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmmvergara%2Freact-supabase-auth-template&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY&envDescription=Your%20Supabase%20project%20URL%20and%20anon%20%28public%29%20key%2C%20from%20Project%20Settings%20%3E%20API%20in%20the%20Supabase%20dashboard&envLink=https%3A%2F%2Fsupabase.com%2Fdocs%2Fguides%2Fapi%2Fapi-keys&project-name=react-supabase-auth-template&repository-name=react-supabase-auth-template)
+
 [**Live demo**](https://react-supabase-auth-template.vercel.app/) · [Start a project](#start-a-new-project) · [What's inside](#whats-inside) · [Recipes](#recipes) · [Make it yours](#make-it-yours) · [FAQ](#faq)
 
 </div>
@@ -191,7 +193,7 @@ A checklist for turning the template into your app:
 | `npm run typecheck` | Generate route types and run TypeScript |
 | `npm run lint` | Run ESLint |
 
-The build is a static site, so it runs on any static host. On **Vercel**, import the repo and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables; `vercel.json` already handles rewrites, security headers and asset caching.
+The build is a static site, so it runs on any static host. On **Vercel**, click **Deploy with Vercel** at the top of this README, or import the repo and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables; `vercel.json` already handles rewrites, security headers and asset caching.
 
 Public pages are listed in the `prerender` array in `react-router.config.ts` and ship as real HTML. Pages behind the login render in the browser once the session is known.
 
