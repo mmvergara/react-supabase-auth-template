@@ -1,8 +1,8 @@
 const LoadingPage = () => {
   return (
-    <main>
-      <section className="main-container">
-        <h1 className="header-text">Loading...</h1>
+    <main className="center-page">
+      <section className="panel">
+        <h1 className="panel-title">Loading...</h1>
       </section>
     </main>
   );

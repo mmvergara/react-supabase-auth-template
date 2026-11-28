@@ -1,0 +1,21 @@
+# React Supabase Auth Template
+
+> A free, MIT-licensed starter for adding Supabase authentication to a React app: email sign-up and sign-in, sign-out, protected routes and a global `useSession` hook, built on React Router v8 (framework mode, SPA), React 19, TypeScript and Vite. Requires Node.js 26+ and a Supabase project.
+
+Public pages are pre-rendered to static HTML. Route guards run in the browser, so data must be protected with Supabase Row Level Security.
+
+## Docs
+
+- [Home and documentation](https://react-supabase-auth-template.vercel.app/): features, how the auth flow works, quick start, adding a protected route, useSession, project structure and FAQ
+- [Source code on GitHub](https://github.com/mmvergara/react-supabase-auth-template): README with setup steps
+
+## Demo
+
+- [Sign in](https://react-supabase-auth-template.vercel.app/auth/sign-in): email and password sign-in against the demo Supabase project
+- [Sign up](https://react-supabase-auth-template.vercel.app/auth/sign-up): create a test account
+
+## Optional
+
+- [React shadcn Supabase Auth Template](https://github.com/mmvergara/react-supabase-shadcn-auth-template)
+- [Next.js shadcn Supabase Auth Starter](https://github.com/mmvergara/nextjs-shadcn-supabase-auth-starter)
+- [React Firebase Auth Template](https://github.com/mmvergara/react-firebase-auth-template)

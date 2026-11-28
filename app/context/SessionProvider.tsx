@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import supabase from "../supabase";
-import LoadingPage from "../components/LoadingPage";
 import type { Session } from "@supabase/supabase-js";
 import { SessionContext } from "./SessionContext";
 
@@ -22,9 +21,9 @@ export const SessionProvider = ({ children }: Props) => {
     };
   }, []);
 
+  // Children render immediately so public pages can be pre-rendered with
+  // their full content; session-dependent UI checks `isLoading` itself.
   return (
-    <SessionContext value={{ session }}>
-      {isLoading ? <LoadingPage /> : children}
-    </SessionContext>
+    <SessionContext value={{ session, isLoading }}>{children}</SessionContext>
   );
 };
