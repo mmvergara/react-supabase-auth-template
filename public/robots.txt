@@ -1,0 +1,5 @@
+# Search engines and AI search/answer engines may crawl every public page.
+User-agent: *
+Allow: /
+
+Sitemap: https://react-supabase-auth-template.vercel.app/sitemap.xml

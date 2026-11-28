@@ -2,11 +2,19 @@ import { useState } from "react";
 import { Link, Navigate } from "react-router";
 import { useSession } from "../../context/SessionContext";
 import supabase from "../../supabase";
+import { seo } from "../../seo";
+import { ArrowLeftIcon, Logo } from "../../components/icons";
 import type { Route } from "./+types/sign-up";
 
-export const meta: Route.MetaFunction = () => [
-  { title: "Sign Up | React Supabase Auth Template" },
-];
+export const meta: Route.MetaFunction = () =>
+  seo({
+    title: "Sign Up | React Supabase Auth Template",
+    description:
+      "Create a test account in the React Supabase Auth Template demo to see Supabase email sign-up and protected routes working in React.",
+    path: "/auth/sign-up",
+    // Thin utility page: keep it out of search results, follow its links.
+    noindex: true,
+  });
 
 const SignUpPage = () => {
   // ==============================
@@ -42,38 +50,45 @@ const SignUpPage = () => {
   };
 
   return (
-    <main>
-      <Link className="home-link" to="/">
-        ◄ Home
+    <main className="center-page">
+      <Link className="back-link" to="/">
+        <ArrowLeftIcon /> Home
       </Link>
-      <form className="main-container" onSubmit={handleSubmit}>
-        <h1 className="header-text">Sign Up</h1>
-        <p
-          style={{
-            textAlign: "center",
-            fontSize: "0.8rem",
-            color: "#777",
-          }}
-        >
+      <form className="panel auth-card" onSubmit={handleSubmit}>
+        <Logo size={40} />
+        <h1 className="panel-title">Sign Up</h1>
+        <p className="form-note">
           Demo app, please don't use your real email or password
         </p>
-        <input
-          name="email"
-          onChange={handleInputChange}
-          type="email"
-          placeholder="Email"
-        />
-        <input
-          name="password"
-          onChange={handleInputChange}
-          type="password"
-          placeholder="Password"
-        />
-        <button type="submit">Create Account</button>
+        <div className="field">
+          <label htmlFor="sign-up-email">Email</label>
+          <input
+            id="sign-up-email"
+            name="email"
+            onChange={handleInputChange}
+            type="email"
+            autoComplete="email"
+            required
+            placeholder="Email"
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="sign-up-password">Password</label>
+          <input
+            id="sign-up-password"
+            name="password"
+            onChange={handleInputChange}
+            type="password"
+            autoComplete="new-password"
+            required
+            placeholder="Password"
+          />
+        </div>
+        <button className="btn" type="submit">Create Account</button>
         <Link className="auth-link" to="/auth/sign-in">
           Already have an account? Sign In
         </Link>
-        {status && <p>{status}</p>}
+        {status && <p className="form-status" aria-live="polite">{status}</p>}
       </form>
     </main>
   );

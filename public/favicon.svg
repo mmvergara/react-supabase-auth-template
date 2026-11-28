@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Small-size version of the logo: no background tile and no dashed back page, so it stays legible at 16px -->
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <rect x="3" y="15" width="38" height="46" rx="8" fill="#000" stroke="#000" stroke-width="8"/>
+    </mask>
+    <mask id="keyhole" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="22" cy="33" r="6.5" fill="#000"/>
+      <path d="M19 36 17 49h10l-2-13Z" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="23" y="3" width="38" height="46" rx="8" fill="#61DAFB" mask="url(#gap)"/>
+  <rect x="3" y="15" width="38" height="46" rx="8" fill="#3ECF8E" mask="url(#keyhole)"/>
+</svg>
